@@ -929,4 +929,16 @@ export const EN: Record<string, string> = {
   'Tại nhà khách': 'On site',
   'Đang khảo sát': 'Surveying',
   'Đã hẹn lịch': 'Scheduled',
+  // Excel đơn hàng hằng ngày
+  'Excel đơn hàng hằng ngày': 'Daily order Excel',
+  'Xuất Excel danh sách đơn hàng mỗi ngày': 'Export the order list to Excel every day',
+  'Đã bật xuất Excel đơn hàng hằng ngày': 'Daily order Excel export turned on',
+  'Đã tắt xuất Excel đơn hàng hằng ngày': 'Daily order Excel export turned off',
+  'Sau mỗi ngày làm việc, tự lưu file Excel các phiếu của ngày đó cạnh bản sao lưu. Giữ {n} bản gần nhất. Mở được bằng Excel hoặc Google Sheets mà không cần phần mềm.':
+    "After each working day, an Excel file of that day's tickets is saved next to the backups. The latest {n} files are kept. It opens in Excel or Google Sheets without this software.",
+  'Chưa có file nào. File của một ngày được tạo sau khi ngày đó kết thúc (ngày không có phiếu thì không tạo file).':
+    "No files yet. A day's file is created after that day ends (no file is created for a day without tickets).",
+  'Tên file không hợp lệ': 'Invalid file name',
+  'File không tồn tại': 'File does not exist',
+  'Tải về': 'Download',
 };
