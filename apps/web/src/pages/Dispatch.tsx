@@ -2,7 +2,7 @@
 // LỊCH ĐIỀU PHỐI (BR-30, BR-31): mỗi KTV một hàng, lượt đến vẽ theo giờ; cột trái là phiếu chưa hẹn lịch.
 // Chọn một phiếu rồi bấm vào chỗ trống trên hàng của KTV để hẹn đúng giờ đó (máy chủ vẫn kiểm trùng lịch).
 // KTV không có quyền điều phối chỉ thấy lịch của mình. Khuôn này dùng lại cho HOLO Cleaning, Moving.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
@@ -172,11 +172,25 @@ function DayBoard({ s, day, pick, onSlot }: { s: ScheduleDto; day: string; pick:
   const base = new Date(`${day}T00:00:00`).getTime();
   const nowMin = localDay(Date.now()) === day ? minuteOf(Date.now(), day) - START_H * 60 : null;
   const pct = (m: number) => `${(Math.max(0, Math.min(SPAN, m)) / SPAN) * 100}%`;
+  // Màn hẹp (điện thoại): trục giờ cuộn ngang; tự cuộn tới giờ hiện tại (hôm nay) hoặc lượt đầu tiên trong ngày
+  const box = useRef<HTMLDivElement>(null);
+  const firstMin = s.visits.filter((v) => v.status !== 'cancelled').reduce<number | null>((m, v) => {
+    const a = minuteOf(v.startAt, day) - START_H * 60;
+    return m === null || a < m ? a : m;
+  }, null);
+  const focusMin = nowMin !== null && nowMin >= 0 && nowMin <= SPAN ? nowMin : firstMin;
+  useEffect(() => {
+    const el = box.current;
+    if (!el || focusMin === null || el.scrollWidth <= el.clientWidth) return;
+    const LABEL_W = 128; // w-32
+    const x = LABEL_W + (Math.max(0, Math.min(SPAN, focusMin)) / SPAN) * (el.scrollWidth - LABEL_W);
+    el.scrollLeft = Math.max(0, x - LABEL_W - (el.clientWidth - LABEL_W) / 3);
+  }, [day, focusMin]);
   return (
-    <div className="overflow-x-auto">
+    <div ref={box} className="overflow-x-auto">
       <div className="min-w-[56rem]">
         <div className="flex border-b border-slate-200 pb-1 text-xs text-slate-500">
-          <div className="w-32 shrink-0">{dayLabel(day, true)}</div>
+          <div className="sticky left-0 z-20 w-32 shrink-0 bg-white">{dayLabel(day, true)}</div>
           <div className="relative h-4 flex-1">
             {hours.map((h) => (
               <span key={h} className="absolute -translate-x-1/2 tabular-nums" style={{ left: pct((h - START_H) * 60) }}>
@@ -189,7 +203,7 @@ function DayBoard({ s, day, pick, onSlot }: { s: ScheduleDto; day: string; pick:
           const mine = s.visits.filter((v) => v.staff.some((x) => x.staffId === st.id) && v.status !== 'cancelled');
           return (
             <div key={st.id} className="flex border-b border-slate-100">
-              <div className="w-32 shrink-0 py-2 pr-2 text-sm">
+              <div className="sticky left-0 z-20 w-32 shrink-0 bg-white py-2 pr-2 text-sm">
                 <div className="truncate font-medium">{st.name}</div>
                 <div className="text-xs text-slate-400">{t('{n} lượt', { n: mine.length })}</div>
               </div>

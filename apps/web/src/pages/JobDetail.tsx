@@ -514,14 +514,14 @@ function Photos({ job: j, onChange }: { job: JobDto; onChange: (r: JobDto | unde
         j.status !== 'cancelled' &&
         j.photos.length < 8 && (
           <span className="flex items-center gap-2">
-          <Select className="h-8 w-40" value={kind} onChange={(e) => setKind(e.target.value as PhotoKind)}>
+          <Select className="h-8 w-36 min-w-0" value={kind} onChange={(e) => setKind(e.target.value as PhotoKind)}>
             {PHOTO_KINDS.map((k) => (
               <option key={k} value={k}>
                 {t(PHOTO_KIND_LABELS[k])}
               </option>
             ))}
           </Select>
-          <label className={cx('inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm font-semibold hover:bg-slate-50', busy && 'opacity-50')}>
+          <label className={cx('inline-flex h-8 shrink-0 cursor-pointer items-center whitespace-nowrap gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-sm font-semibold hover:bg-slate-50', busy && 'opacity-50')}>
             <Camera size={14} /> {t('Thêm ảnh')}
             <input type="file" accept="image/*" capture="environment" multiple className="hidden" onChange={(e) => void add(e.target.files)} />
           </label>
