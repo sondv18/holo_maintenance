@@ -115,44 +115,48 @@ function ReportSection() {
       {r && (
         <div className="space-y-4">
 
-          <Card title={t('Doanh thu theo ngày')}>
-            <DayBars data={r.byDay} from={r.from} to={r.to} />
-          </Card>
+          <div data-tour="reports-days">
+            <Card title={t('Doanh thu theo ngày')}>
+              <DayBars data={r.byDay} from={r.from} to={r.to} />
+            </Card>
+          </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card title={t('Theo kỹ thuật viên')}>
-              <table className="w-full text-sm tabular">
-                <thead className="text-right text-xs text-slate-500">
-                  <tr>
-                    <th className="py-1 pr-3 text-left">{t('Kỹ thuật viên')}</th>
-                    <th className="pr-3">{t('Phiếu')}</th>
-                    <th className="pr-3">{t('Lượt')}</th>
-                    <th className="pr-3">{t('Giờ công')}</th>
-                    <th className="pr-3">{t('Tiền công')}</th>
-                    <th>{t('Hoa hồng')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 text-right">
-                  {r.byTech.map((s) => (
-                    <tr key={s.staffId}>
-                      <td className="py-1.5 pr-3 text-left font-medium">{s.name}</td>
-                      <td className="pr-3">{s.jobs}</td>
-                      <td className="pr-3">{s.visits}</td>
-                      <td className="pr-3">{fmtNum(Math.round(s.laborMinutes / 6) / 10)}h</td>
-                      <td className="pr-3 font-semibold">{fmtVnd(s.laborRevenue)}</td>
-                      <td>{fmtVnd(s.commission)}</td>
-                    </tr>
-                  ))}
-                  {r.byTech.length === 0 && (
+            <div data-tour="reports-tech">
+              <Card title={t('Theo kỹ thuật viên')} className="h-full">
+                <table className="w-full text-sm tabular">
+                  <thead className="text-right text-xs text-slate-500">
                     <tr>
-                      <td colSpan={6} className="py-3 text-left text-slate-500">
-                        {t('Không có phiếu nghiệm thu trong kỳ.')}
-                      </td>
+                      <th className="py-1 pr-3 text-left">{t('Kỹ thuật viên')}</th>
+                      <th className="pr-3">{t('Phiếu')}</th>
+                      <th className="pr-3">{t('Lượt')}</th>
+                      <th className="pr-3">{t('Giờ công')}</th>
+                      <th className="pr-3">{t('Tiền công')}</th>
+                      <th>{t('Hoa hồng')}</th>
                     </tr>
-                  )}
-                </tbody>
-              </table>
-            </Card>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-right">
+                    {r.byTech.map((s) => (
+                      <tr key={s.staffId}>
+                        <td className="py-1.5 pr-3 text-left font-medium">{s.name}</td>
+                        <td className="pr-3">{s.jobs}</td>
+                        <td className="pr-3">{s.visits}</td>
+                        <td className="pr-3">{fmtNum(Math.round(s.laborMinutes / 6) / 10)}h</td>
+                        <td className="pr-3 font-semibold">{fmtVnd(s.laborRevenue)}</td>
+                        <td>{fmtVnd(s.commission)}</td>
+                      </tr>
+                    ))}
+                    {r.byTech.length === 0 && (
+                      <tr>
+                        <td colSpan={6} className="py-3 text-left text-slate-500">
+                          {t('Không có phiếu nghiệm thu trong kỳ.')}
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </Card>
+            </div>
             <Card title={t('Cơ cấu doanh thu')}>
               <dl className="space-y-1.5 text-sm tabular">
                 <Line label={t('Tiền công')} value={fmtVnd(r.laborRevenue)} />

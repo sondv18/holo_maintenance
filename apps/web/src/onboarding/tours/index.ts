@@ -314,6 +314,37 @@ const jobs: TourDef = {
   ],
 };
 
+const customers: TourDef = {
+  id: 'customers',
+  title: 'Khách hàng',
+  screen: 'Khách hàng',
+  summary: 'Danh bạ khách: địa chỉ, ghi chú ra vào, lịch sử phiếu việc, tổng chi tiêu.',
+  routes: ['/customers'],
+  perms: ['customer.manage'],
+  steps: [
+    {
+      target: 'customers-search',
+      route: '/customers',
+      title: 'Tìm khách',
+      body: 'Gõ số điện thoại, tên hoặc địa chỉ. Khách tự lưu vào danh bạ khi nhận yêu cầu, không cần nhập trước.',
+      side: 'bottom',
+    },
+    {
+      target: 'customers-list',
+      optional: true,
+      title: 'Danh sách khách',
+      body: 'Mỗi dòng: số điện thoại, địa chỉ, số lần đến, tổng chi tiêu và lần gần nhất. Bấm một khách để sửa địa chỉ, ghi chú và xem lịch sử từng phiếu việc; bấm một phiếu để mở phiếu đó.',
+      side: 'top',
+    },
+    {
+      target: 'customers-add',
+      title: 'Thêm khách',
+      body: 'Thêm trước khách quen hoặc khách hợp đồng. Ghi chú những điều KTV cần biết: chung cư phải đăng ký thợ với bảo vệ, giờ có người ở nhà, liên hệ qua Zalo.',
+      side: 'left',
+    },
+  ],
+};
+
 const plans: TourDef = {
   id: 'plans',
   title: 'Bảo dưỡng định kỳ',
@@ -391,7 +422,7 @@ const reports: TourDef = {
   title: 'Báo cáo',
   screen: 'Báo cáo',
   summary: 'Doanh thu, lãi, thời gian phản hồi, tỷ lệ sửa lần đầu, công thợ, xuất Excel.',
-  routes: ['/dashboard'],
+  routes: ['/dashboard', '/reports'],
   perms: ['report.view'],
   steps: [
     {
@@ -405,8 +436,22 @@ const reports: TourDef = {
       target: 'reports-stats',
       optional: true,
       title: 'Số liệu tổng',
-      body: 'Doanh thu, lãi gộp, số phiếu nghiệm thu, thời gian phản hồi trung bình, tỷ lệ đúng hẹn và sửa lần đầu. Bên dưới là công thợ (giờ công, lượt), theo kỹ năng, khu vực, lãi từng phiếu, bảo hành.',
+      body: 'Doanh thu, lãi gộp, số phiếu nghiệm thu, thời gian phản hồi trung bình (từ lúc nhận yêu cầu tới lúc KTV check-in), tỷ lệ đúng hẹn và sửa lần đầu.',
       side: 'bottom',
+    },
+    {
+      target: 'reports-days',
+      optional: true,
+      title: 'Doanh thu theo ngày',
+      body: 'Cột doanh thu từng ngày trong kỳ để thấy ngày đông việc, ngày vắng. Bên dưới có cơ cấu doanh thu (tiền công, vật tư, phí khảo sát, giá vốn), phản hồi theo mức ưu tiên, theo kỹ năng, khu vực, lãi từng phiếu và bảo hành.',
+      side: 'top',
+    },
+    {
+      target: 'reports-tech',
+      optional: true,
+      title: 'Theo kỹ thuật viên',
+      body: 'Mỗi KTV: số phiếu, số lượt đến nhà khách, giờ công (check-in tới check-out), tiền công làm ra và hoa hồng. Dùng để chia việc cho đều và đối chiếu với màn Tiền công.',
+      side: 'top',
     },
     {
       target: 'reports-export',
@@ -471,11 +516,11 @@ const appearance: TourDef = {
 };
 
 // Chưa có tour "Có gì mới": 0.1.0 là bản đầu tiên. Bản sau thêm TourDef với whatsNewVersion (xem docs/onboarding.md).
-export const TOURS: TourDef[] = [welcome, shop, services, skills, staff, parts, intake, dispatch, board, jobs, plans, cod, cash, reports, payroll, appearance];
+export const TOURS: TourDef[] = [welcome, shop, services, skills, staff, parts, intake, dispatch, board, jobs, customers, plans, cod, cash, reports, payroll, appearance];
 
 /**
  * Hành trình đầy đủ theo đường đi của một phiếu việc: cài đặt cơ sở → bảng giá công → kỹ năng, khu vực → nhân viên
- * → kho vật tư → nhận yêu cầu → lịch điều phối → bảng việc → phiếu việc (nghiệm thu, bảo hành) → bảo dưỡng định kỳ
+ * → kho vật tư → nhận yêu cầu → lịch điều phối → bảng việc → phiếu việc (nghiệm thu, bảo hành) → khách hàng → bảo dưỡng định kỳ
  * → tiền KTV thu hộ → thu chi → báo cáo → tiền công. Màn không có quyền thì tự bỏ qua
  * (kỹ thuật viên: Tổng quan → Lịch của tôi → Bảng việc → Phiếu việc → Tiền công).
  */
@@ -483,7 +528,7 @@ export const FULL_JOURNEY: JourneyDef = {
   id: 'journey-full',
   title: 'Hướng dẫn đầy đủ',
   summary: 'Đi lần lượt qua các màn chính, từ cài đặt, bảng giá, kỹ thuật viên tới nhận yêu cầu, hẹn lịch, làm tại nhà khách, nghiệm thu và xem báo cáo.',
-  tourIds: ['welcome', 'shop', 'services', 'skills', 'staff', 'parts', 'intake', 'dispatch', 'board', 'jobs', 'plans', 'cod', 'cash', 'reports', 'payroll'],
+  tourIds: ['welcome', 'shop', 'services', 'skills', 'staff', 'parts', 'intake', 'dispatch', 'board', 'jobs', 'customers', 'plans', 'cod', 'cash', 'reports', 'payroll'],
   autoStartRoles: ['owner'],
 };
 export const JOURNEYS: JourneyDef[] = [FULL_JOURNEY];

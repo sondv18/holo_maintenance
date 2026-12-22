@@ -114,7 +114,7 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
     expect(ids(viewer('tech')).sort()).toEqual(['appearance', 'board', 'dispatch', 'jobs', 'payroll', 'welcome'].sort());
   });
   it('tiếp nhận, điều phối: nhận yêu cầu, lịch, phiếu, bảo dưỡng, tiền thu hộ', () => {
-    expect(ids(viewer('dispatcher')).sort()).toEqual(['appearance', 'board', 'cod', 'dispatch', 'intake', 'jobs', 'payroll', 'plans', 'welcome'].sort());
+    expect(ids(viewer('dispatcher')).sort()).toEqual(['appearance', 'board', 'cod', 'customers', 'dispatch', 'intake', 'jobs', 'payroll', 'plans', 'welcome'].sort());
   });
   it('thủ kho thấy kho vật tư, không thấy nhận yêu cầu', () => {
     const m = ids(viewer('storekeeper'));
@@ -123,7 +123,7 @@ describe('Registry: lọc theo vai trò / quyền / màn', () => {
   });
   it('quản lý không thấy tour cần quyền cài đặt cơ sở, bảng giá, tài khoản', () => {
     const m = ids(viewer('manager'));
-    expect(m).toEqual(expect.arrayContaining(['parts', 'intake', 'dispatch', 'board', 'jobs', 'plans', 'cod', 'cash', 'reports', 'payroll']));
+    expect(m).toEqual(expect.arrayContaining(['parts', 'intake', 'dispatch', 'board', 'jobs', 'customers', 'plans', 'cod', 'cash', 'reports', 'payroll']));
     expect(m).not.toContain('shop');
     expect(m).not.toContain('services');
     expect(m).not.toContain('staff');
@@ -173,9 +173,9 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
   const tour = (id: string) => TOURS.find((x) => x.id === id)!;
 
   it('thứ tự nghiệp vụ dịch vụ tại nhà; màn không có quyền bị bỏ qua', () => {
-    expect(ids(viewer('owner'))).toEqual(['welcome', 'shop', 'services', 'skills', 'staff', 'parts', 'intake', 'dispatch', 'board', 'jobs', 'plans', 'cod', 'cash', 'reports', 'payroll']);
-    expect(ids(viewer('manager'))).toEqual(['welcome', 'parts', 'intake', 'dispatch', 'board', 'jobs', 'plans', 'cod', 'cash', 'reports', 'payroll']);
-    expect(ids(viewer('dispatcher'))).toEqual(['welcome', 'intake', 'dispatch', 'board', 'jobs', 'plans', 'cod', 'payroll']);
+    expect(ids(viewer('owner'))).toEqual(['welcome', 'shop', 'services', 'skills', 'staff', 'parts', 'intake', 'dispatch', 'board', 'jobs', 'customers', 'plans', 'cod', 'cash', 'reports', 'payroll']);
+    expect(ids(viewer('manager'))).toEqual(['welcome', 'parts', 'intake', 'dispatch', 'board', 'jobs', 'customers', 'plans', 'cod', 'cash', 'reports', 'payroll']);
+    expect(ids(viewer('dispatcher'))).toEqual(['welcome', 'intake', 'dispatch', 'board', 'jobs', 'customers', 'plans', 'cod', 'payroll']);
     expect(ids(viewer('tech'))).toEqual(['welcome', 'dispatch', 'board', 'jobs', 'payroll']);
     expect(ids(viewer('storekeeper'))).toEqual(['welcome', 'parts', 'dispatch', 'board', 'jobs', 'payroll']);
     expect(journeySegments({ id: 'x', title: '', summary: '', tourIds: ['khong-co', 'board'] }, TOURS, viewer('tech')).map((x) => x.id)).toEqual(['board']);
@@ -200,9 +200,11 @@ describe('Hành trình liền mạch qua nhiều màn', () => {
     expect(segmentForRoute(segs, '/dispatch')).toBe(7);
     expect(segmentForRoute(segs, '/board')).toBe(8);
     expect(segmentForRoute(segs, '/jobs')).toBe(9);
-    expect(segmentForRoute(segs, '/plans')).toBe(10);
-    expect(segmentForRoute(segs, '/payroll')).toBe(14);
-    expect(segmentForRoute(segs, '/customers')).toBe(-1);
+    expect(segmentForRoute(segs, '/customers')).toBe(10);
+    expect(segmentForRoute(segs, '/plans')).toBe(11);
+    expect(segmentForRoute(segs, '/reports')).toBe(14);
+    expect(segmentForRoute(segs, '/payroll')).toBe(15);
+    expect(segmentForRoute(journeySegments(FULL_JOURNEY, TOURS, viewer('tech')), '/customers')).toBe(-1);
     const tech = journeySegments(FULL_JOURNEY, TOURS, viewer('tech'));
     expect(segmentForRoute(tech, '/jobs')).toBe(3);
     expect(routeAt(tour('welcome'), stepsForDevice(tour('welcome'), true), 0)).toBe('/dashboard');

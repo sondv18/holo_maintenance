@@ -180,6 +180,18 @@ const en: Record<string, string> = {
   'KTV đang giữ tiền': 'Cash held by technicians',
   'Mỗi KTV một dòng: số tiền mặt đang giữ, từng khoản theo phiếu. Cuối ca KTV nộp đủ, bấm "Nhận tiền nộp"; tiền vào sổ quỹ của ngày nộp.':
     'One row per technician: cash held and each payment by order. At the end of the shift the technician hands in the full amount; click "Receive cash" and it enters the cash book on that day.',
+  // Tour: Khách hàng
+  'Khách hàng': 'Customers',
+  'Danh bạ khách: địa chỉ, ghi chú ra vào, lịch sử phiếu việc, tổng chi tiêu.': 'Customer book: addresses, access notes, work order history, total spent.',
+  'Tìm khách': 'Find a customer',
+  'Gõ số điện thoại, tên hoặc địa chỉ. Khách tự lưu vào danh bạ khi nhận yêu cầu, không cần nhập trước.':
+    'Type a phone number, name or address. Customers are saved automatically when you log a request, no need to enter them first.',
+  'Danh sách khách': 'Customer list',
+  'Mỗi dòng: số điện thoại, địa chỉ, số lần đến, tổng chi tiêu và lần gần nhất. Bấm một khách để sửa địa chỉ, ghi chú và xem lịch sử từng phiếu việc; bấm một phiếu để mở phiếu đó.':
+    'Each row: phone, address, number of visits, total spent and last visit. Click a customer to edit the address and notes and see every work order; click an order to open it.',
+  'Thêm khách': 'Add customer',
+  'Thêm trước khách quen hoặc khách hợp đồng. Ghi chú những điều KTV cần biết: chung cư phải đăng ký thợ với bảo vệ, giờ có người ở nhà, liên hệ qua Zalo.':
+    'Add regular or contract customers in advance. Note what technicians need to know: building security registration, when someone is home, contact via Zalo.',
   // Tour: Thu chi
   'Thu chi và kiểm két': 'Cash book and till count',
   'Thu chi': 'Cash',
@@ -197,8 +209,14 @@ const en: Record<string, string> = {
   'Chọn khoảng ngày': 'Choose a date range',
   'Báo cáo nằm ở cuối màn Tổng quan: chọn hôm nay, tuần này, tháng này, tháng trước hoặc khoảng tùy ý.': 'Reports are at the bottom of the Overview: choose today, this week, this month, last month or a custom range.',
   'Số liệu tổng': 'Key figures',
-  'Doanh thu, lãi gộp, số phiếu nghiệm thu, thời gian phản hồi trung bình, tỷ lệ đúng hẹn và sửa lần đầu. Bên dưới là công thợ (giờ công, lượt), theo kỹ năng, khu vực, lãi từng phiếu, bảo hành.':
-    'Revenue, gross profit, orders signed off, average response time, on-time and first-time fix rates. Below: technician labor (hours, visits), by skill, by area, profit per order, warranty.',
+  'Doanh thu, lãi gộp, số phiếu nghiệm thu, thời gian phản hồi trung bình (từ lúc nhận yêu cầu tới lúc KTV check-in), tỷ lệ đúng hẹn và sửa lần đầu.':
+    'Revenue, gross profit, orders signed off, average response time (from logging the request to the technician checking in), on-time and first-time fix rates.',
+  'Doanh thu theo ngày': 'Revenue by day',
+  'Cột doanh thu từng ngày trong kỳ để thấy ngày đông việc, ngày vắng. Bên dưới có cơ cấu doanh thu (tiền công, vật tư, phí khảo sát, giá vốn), phản hồi theo mức ưu tiên, theo kỹ năng, khu vực, lãi từng phiếu và bảo hành.':
+    'A bar per day of the period shows busy and quiet days. Below: revenue breakdown (labor, materials, inspection fees, cost), response by priority, by skill, by area, profit per order and warranty.',
+  'Theo kỹ thuật viên': 'By technician',
+  'Mỗi KTV: số phiếu, số lượt đến nhà khách, giờ công (check-in tới check-out), tiền công làm ra và hoa hồng. Dùng để chia việc cho đều và đối chiếu với màn Tiền công.':
+    'Per technician: orders, home visits, labor hours (check-in to check-out), labor revenue and commission. Use it to spread work evenly and to cross-check the Pay screen.',
   'Xuất Excel': 'Export to Excel',
   'Tải báo cáo về máy để gửi kế toán hoặc lưu trữ.': 'Download the report for your accountant or records.',
   // Tour: Tiền công
