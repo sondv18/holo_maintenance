@@ -35,7 +35,7 @@ HOLO Maintenance có gì?
 🌏 Tiếng Việt / English, giao diện sáng / tối, đổi màu, có hướng dẫn từng bước ngay trong phần mềm.
 ━━━━━━━━━━━━━━
 🛠️ Muốn thêm tính năng? Tải mã nguồn về, mở bằng công cụ lập trình AI bạn thích, mô tả bằng tiếng Việt điều bạn cần, ví dụ: gửi tin nhắn Zalo cho khách trước giờ thợ đến 30 phút. Mã nguồn mở theo giấy phép GPL-3.0.
-👉 Tải về và xem hướng dẫn (bộ cài Windows MaintenanceHoloAI-0.1.0-Setup.exe): https://github.com/sondv18/holo_maintenance/releases
+👉 Tải về và xem hướng dẫn (bộ cài Windows MaintenanceHoloAI-0.1.1-Setup.exe): https://github.com/sondv18/holo_maintenance/releases
 Cơ sở bạn đang điều phối thợ bằng điện thoại, nhóm chat hay phần mềm nào? Còn thiếu tính năng gì thì bình luận bên dưới nhé 👇
 #PhanMemMienPhi #SuaDienNuoc #SuaDieuHoa #BaoTri #DieuPhoiTho #MaNguonMo #VibeCode #HOLOMaintenance
 

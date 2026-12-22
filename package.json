@@ -1,6 +1,6 @@
 {
   "name": "holo-maintenance",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "HOLO Maintenance - quản lý dịch vụ sửa điện nước, điều hòa tại nhà: phiếu việc, điều phối kỹ thuật viên theo kỹ năng và khu vực, chống trùng lịch, giờ công, vật tư, bảo hành, bảo dưỡng định kỳ, thu chi; chạy trên máy hoặc trên VPS",
