@@ -392,7 +392,7 @@ export function remit(ctx: AppContext, actor: Actor, i: z.infer<typeof RemitInpu
   ctx.db.tx(() => {
     const held = ctx.db.get<Row>('SELECT COALESCE(SUM(amount), 0) AS s FROM job_payments WHERE collector_staff_id = ? AND remit_id IS NULL', i.staffId)!.s as number;
     if (!held) throw badRequest('KTV này không giữ tiền thu hộ');
-    if (held !== i.amount) throw conflict('STALE', `KTV đang giữ ${held} đ, tải lại để xem`);
+    if (held !== i.amount) throw conflict('STALE', `KTV đang giữ ${held.toLocaleString('vi-VN')} đ, tải lại để xem`);
     const id = uuidv7();
     ctx.db.run('INSERT INTO cod_remits(id, staff_id, amount, day, note, client_key, created_by, created_at) VALUES (?,?,?,?,?,?,?,?)', id, i.staffId, held, shopDay(ctx), i.note, i.clientKey, actor.userId, ctx.now());
     ctx.db.run('UPDATE job_payments SET remit_id = ? WHERE collector_staff_id = ? AND remit_id IS NULL', id, i.staffId);

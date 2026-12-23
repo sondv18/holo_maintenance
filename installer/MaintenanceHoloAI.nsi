@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Maintenance - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.2 /DSRCDIR=..\release\MaintenanceHoloAI /DOUTFILE=..\release\MaintenanceHoloAI-0.1.2-Setup.exe MaintenanceHoloAI.nsi
+; Build: makensis /DVERSION=0.1.3 /DSRCDIR=..\release\MaintenanceHoloAI /DOUTFILE=..\release\MaintenanceHoloAI-0.1.3-Setup.exe MaintenanceHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
