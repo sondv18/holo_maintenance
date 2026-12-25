@@ -351,6 +351,31 @@ describe('phân KTV, nghiệm thu, tiền', () => {
     expect(rep.refunds).toBe(100000);
   });
 
+  it('lãi gộp chỉ trừ tiền hoàn sau khi nghiệm thu, không trừ cọc trả lại, tiền thừa', async () => {
+    const gross = async () => (await w.owner.ok('GET', `/reports?from=${DAY}&to=${DAY}`)).grossProfit as number;
+    const refund = (id: string, amount: number) => w.owner.req('POST', `/jobs/${id}/refund`, { clientKey: key(), method: 'cash', amount, reason: 'Trả lại khách' });
+    // Hủy phiếu, trả lại cọc: chưa từng là doanh thu
+    const a = (await ok(newJob(w, w.disp, { deposit: { method: 'cash', amount: 200000 } }))).job;
+    await ok(w.owner.req('POST', `/jobs/${a.id}/cancel`, { reason: 'Khách đổi ý', refundMethod: 'cash' }));
+    expect(await gross()).toBe(0);
+    // Hoàn bớt cọc trước khi nghiệm thu: không giảm lãi
+    const b = (await ok(newJob(w, w.disp, { deposit: { method: 'cash', amount: 200000 } }))).job;
+    await ok(refund(b.id, 200000));
+    expect(await gross()).toBe(0);
+    // Tiền thừa trả lại khi xong: lãi bằng đúng tiền phải trả
+    const x = (await ok(newJob(w, w.disp, { deposit: { method: 'cash', amount: 100000 } }))).job;
+    const quote = await ok(quoteStd(w, w.owner, x.id));
+    await ok(w.disp.req('POST', `/jobs/${x.id}/approve`, { from: 'quoted', decline: quote.lines.map((l: any) => l.id) }));
+    expect((await ok(accept(w.disp, x.id, []))).due).toBe(50000);
+    expect(await gross()).toBe(50000);
+    // Hoàn sau khi nghiệm thu: giảm đúng số tiền hoàn
+    await toReady(w, b.id);
+    await ok(accept(w.disp, b.id, [{ method: 'cash', amount: 1700000 }]));
+    const before = await gross();
+    await ok(refund(b.id, 10000));
+    expect(await gross()).toBe(before - 10000);
+  });
+
   it('BR-19 phiếu bảo hành liên kết phiếu gốc: còn hạn miễn phí, hết hạn tính như thường', async () => {
     const j = (await ok(newJob(w, w.disp))).job;
     await toReady(w, j.id);
